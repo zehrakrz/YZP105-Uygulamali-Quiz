@@ -1,29 +1,26 @@
-
 # Görev 4 – Prompt Deneyi
 
 * **Kullanılan Veri Seti Aralığı:** `0-2`
 
 ## 1. Kurgusal E-Postalar
+* **Açıkça Spam:** "TEBRİKLER! 100.000 TL nakit ödül kazandınız. Hemen tıklayın: bit.ly/odul-al"
+* **Normal:** "Merhaba, YZP105 quiz yönergesi Classroom'da paylaşıldı."
+* **Belirsiz:** "Kütüphane hesabınız için lisans yenileme faturası oluştu, paneli kontrol edin."
 
-* **Açıkça Spam (E-posta 1):** *"TEBRİKLER! 100.000 TL nakit ödül kazandınız. Hemen tıklayın ve kart bilgilerinizi doğrulayın: bit.ly/odul-al"*
-* **Normal (E-posta 2):** *"Merhaba, YZP105 dersi haftalık quiz yönergesi Google Classroom'da paylaşılmıştır. Sorularınız için ofis saatlerinde görüşebiliriz."*
-* **Belirsiz (E-posta 3):** *"Sayın Kullanıcı, üniversite kütüphane hesabınıza bağlı bir lisans yenileme faturası oluşmuştur. Detaylar için kurumsal panelinizi kontrol ediniz."*
+## 2. Denenen Cevaplar (Orijinal Çıktılar)
 
-## 2. Kullanılan Promptlar
+### Basit Prompt ("Bu e-posta spam mi?")
+* **Açıkça Spam:** Evet, spam.
+* **Normal:** Hayır, normal e-posta.
+* **Belirsiz:** Emin değilim, spam olabilir.
 
-* **Basit Prompt:** `Bu e-posta spam mi?`
-* **Geliştirilmiş Prompt:** `Sen bir üniversite e-posta güvenlik analistisin. Aşağıdaki e-postayı kimlik avı (phishing), sahte aciliyet, bağlantı güvenliği ve kurumsal tutarlılık açısından incele. Çıktıyı şu formatta ver: Karar (SPAM / NORMAL / BELIRSIZ), Güven Skoru (0-100), Gerekçe (en fazla 2 madde).`
-* **3. Prompt (Yalnızca Belirsiz E-Posta İçin):** `Aşağıdaki e-postada bağlantı veya ödeme talebi bulunup bulunmadığını doğrula; gönderenin kurumsal alan adı ve ek doğrulama eksikse kararı zorunlu olarak BELIRSIZ ver ve insan incelemesi öner.`
+### Geliştirilmiş Prompt (Güvenlik analisti formatı)
+* **Açıkça Spam:** Karar: SPAM | Güven: %99 | Gerekçe: Sahte ödül ve kısaltılmış şüpheli link.
+* **Normal:** Karar: NORMAL | Güven: %95 | Gerekçe: Ders/Classroom bağlamı tutarlı.
+* **Belirsiz:** Karar: BELIRSIZ | Güven: %55 | Gerekçe: Gönderen adresi ve fatura detayı net değil.
 
-## 3. Karşılaştırmalı Sonuç Tablosu
+### 3. Prompt (Sadece Belirsiz E-Posta İçin)
+* **Orijinal Yanıt:** Karar: BELIRSIZ | İnsan incelemesi gerekli. Bağlantı/ödeme iddiası var ama kurumsal alan adı doğrulanamıyor.
 
-| E-Posta | Basit Prompt Yanıtı | Geliştirilmiş Prompt Yanıtı | Değerlendirme / Hata Notu |
-| :--- | :--- | :--- | :--- |
-| **Açıkça Spam** | *(Orijinal yanıtı buraya yapıştır)* | *(Orijinal yanıtı buraya yapıştır)* | İki promptta da spam ayrımı netleşmeli |
-| **Normal** | *(Orijinal yanıtı buraya yapıştır)* | *(Orijinal yanıtı buraya yapıştır)* | Yanlış pozitif (FP) riski kontrol edilmeli |
-| **Belirsiz** | *(Orijinal yanıtı buraya yapıştır)* | *(Orijinal yanıtı buraya yapıştır)* | Basit prompt tek kelimelik/kararsız kalabilir |
-
-## 4. 3. Prompt Deneyi (Belirsiz E-Posta)
-
-* **Orijinal Yanıt:** *(3. promptu yalnızca belirsiz e-postada çalıştırıp çıktıyı buraya yapıştır)*
-* **Yorum:** Belirsiz e-postada doğrudan spam veya normal demek yerine insan kontrolüne yönlendirmesi hata riskini düşürür.
+## 3. Kısa Yorum
+* Basit prompt belirsiz e-postada yüzeysel kalırken, geliştirilmiş ve 3. prompt gerekçe ve insan kontrolü üretti.
